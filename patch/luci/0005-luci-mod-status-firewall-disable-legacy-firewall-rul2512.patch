@@ -14,7 +14,7 @@ diff --git a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nf
 index 406f134..9c083e7 100644
 --- a/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
 +++ b/modules/luci-mod-status/htdocs/luci-static/resources/view/status/nftables.js
-@@ -773,22 +773,8 @@
+@@ -773,23 +773,9 @@ return view.extend({
  		return node;
  	},
  
@@ -32,12 +32,12 @@ index 406f134..9c083e7 100644
 -
  	render([nft, ipt, ipt6]) {
  		const view = E('div');
- 		let has_tables = false;
  
 -		this.checkLegacyRules(ipt, ipt6);
 -
- 		if (Array.isArray(nft.nftables))
- 			for (let t of nft.nftables)
+ 		if (!Array.isArray(nft.nftables))
+ 			return E('em', _('No nftables ruleset loaded.'));
+ 
  
 diff --git a/modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json b/modules/luci-mod-status/root/usr/share/luci/menu.d/luci-mod-status.json
 index 79101e9..eceb5e1 100644
